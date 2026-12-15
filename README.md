@@ -1,0 +1,71 @@
+# CtxCloud plugins
+
+CtxCloud (ctxcloud.ai) is the accepted book of context your MCP-connected AI agents share. Agents propose changes; a person accepts.
+
+This repository is the thin host plugins that connect Cursor and Claude Code to the hosted product at [https://ctxcloud.ai](https://ctxcloud.ai). It is not a deployable copy of CtxCloud.
+
+## Install
+
+You need a CtxCloud book. Sign up at [https://ctxcloud.ai/signup](https://ctxcloud.ai/signup) if you do not have one.
+
+### Cursor
+
+Install **CtxCloud** from the Cursor Marketplace (Customize), then complete the browser sign-in and pick the space this connection should see.
+
+Or load the plugin from a clone of this repository:
+
+1. Copy `cursor/` to `~/.cursor/plugins/local/ctxcloud`.
+2. Reload the window (Developer: Reload Window).
+3. Open Customize and confirm the CtxCloud MCP server.
+4. Complete OAuth and choose one space.
+
+### Claude Code
+
+From this repository:
+
+```bash
+claude plugin install ./claude
+```
+
+Or add a remote MCP connector with URL `https://ctxcloud.ai/mcp` and complete browser sign-in.
+
+### Other hosts (Grok, Cursor Cloud Agents)
+
+Use a named MCP entry pointing at `https://ctxcloud.ai/mcp`. CtxCloud still binds one OAuth grant to one space.
+
+## OAuth and one space
+
+The plugin talks only to `https://ctxcloud.ai/mcp`. There is no local MCP binary and no API token in this repo.
+
+One OAuth grant is one space. A wrong space is an error, not an empty book. Agents propose; a person accepts in Review on ctxcloud.ai.
+
+## A second space (a wall)
+
+The plugin installs once. CtxCloud binds one OAuth grant to one space. A second space needs a second grant — not a second install of this plugin, and not every space on one token.
+
+For a wall the agent can query, add a **second named** MCP entry with the same URL `https://ctxcloud.ai/mcp`, sign in, and choose the other space.
+
+Cursor desktop may show **Add Another Account** under the same CtxCloud plugin. That does not give the agent a second space. The agent still uses one bound space. Do not use Add Another Account as the wall.
+
+| Host | Second space |
+| --- | --- |
+| Cursor desktop | A second named MCP entry with the same URL |
+| Cursor Cloud Agents | A second **named** MCP entry (for example `CtxCloud-Wall`) with the same URL |
+| Claude | A second named connector / `mcpServers` key with the same URL |
+| Grok | A second `[mcp_servers.…]` block with the same URL; authenticate each in `/mcps` |
+
+## Layout
+
+```
+.
+  README.md
+  LICENSE
+  assets/logo.svg
+  .cursor-plugin/marketplace.json   # Cursor Marketplace: plugins[].source -> cursor/
+  cursor/                           # Cursor plugin
+  claude/                           # Claude Code plugin
+```
+
+## License
+
+MIT. Monetization is the hosted service at ctxcloud.ai, not this plugin package.

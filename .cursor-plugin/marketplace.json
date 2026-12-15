@@ -1,0 +1,28 @@
+{
+  "name": "ctxcloud",
+  "owner": {
+    "name": "CtxCloud",
+    "email": "support@ctxcloud.ai"
+  },
+  "metadata": {
+    "description": "CtxCloud host plugins for Cursor.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ctxcloud",
+      "source": "./cursor",
+      "description": "Connect Cursor to CtxCloud (ctxcloud.ai). CtxCloud is the accepted book of context your MCP-connected AI agents share. Agents propose changes; a person accepts.",
+      "version": "1.0.0",
+      "author": {
+        "name": "CtxCloud",
+        "email": "support@ctxcloud.ai"
+      },
+      "homepage": "https://ctxcloud.ai",
+      "repository": "https://github.com/runbyte-software/ctxcloud-plugin",
+      "license": "MIT",
+      "keywords": ["mcp", "context", "agents", "memory"],
+      "logo": "./assets/logo.svg"
+    }
+  ]
+}
