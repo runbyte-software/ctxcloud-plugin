@@ -66,6 +66,10 @@ Cursor desktop may show **Add Another Account** under the same CtxCloud plugin. 
   claude/                           # Claude Code plugin
 ```
 
+## Privacy and terms
+
+The hosted product's privacy policy is [https://ctxcloud.ai/privacy](https://ctxcloud.ai/privacy). Terms are [https://ctxcloud.ai/terms](https://ctxcloud.ai/terms).
+
 ## License
 
 MIT. Monetization is the hosted service at ctxcloud.ai, not this plugin package.

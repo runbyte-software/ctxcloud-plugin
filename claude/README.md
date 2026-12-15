@@ -29,3 +29,7 @@ A second space is a second named connector / `mcpServers` key with the same URL.
 Product and docs: [https://ctxcloud.ai](https://ctxcloud.ai)
 
 Email: support@ctxcloud.ai
+
+Privacy: [https://ctxcloud.ai/privacy](https://ctxcloud.ai/privacy)
+
+Terms: [https://ctxcloud.ai/terms](https://ctxcloud.ai/terms)

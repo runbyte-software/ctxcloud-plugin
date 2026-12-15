@@ -25,3 +25,7 @@ Cursor desktop may show **Add Another Account** on this plugin. That does not gi
 Product and docs: [https://ctxcloud.ai](https://ctxcloud.ai)
 
 Email: support@ctxcloud.ai
+
+Privacy: [https://ctxcloud.ai/privacy](https://ctxcloud.ai/privacy)
+
+Terms: [https://ctxcloud.ai/terms](https://ctxcloud.ai/terms)
