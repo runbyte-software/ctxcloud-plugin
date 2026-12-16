@@ -1,6 +1,12 @@
+<p align="center">
+  <img src="assets/logo.svg" width="72" height="72" alt="CtxCloud logo">
+</p>
+
 # CtxCloud for Cursor
 
 Connects Cursor to [CtxCloud](https://ctxcloud.ai) over remote MCP at `https://ctxcloud.ai/mcp`.
+
+Install from the [Cursor Marketplace](https://cursor.com/marketplace/ctxcloud).
 
 CtxCloud (ctxcloud.ai) is the accepted book of context your MCP-connected AI agents share. Agents propose changes; a person accepts.
 

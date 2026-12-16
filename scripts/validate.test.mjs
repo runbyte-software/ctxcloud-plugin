@@ -52,6 +52,22 @@ test("README that treats Add Another Account as the wall fails", () => {
   assert.ok(errors.some((e) => e.includes("does not give the agent a second space")));
 });
 
+test("branding PNGs in assets are allowed", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ctxcloud-plugin-"));
+  copyLiveRepo(root, tmp);
+  fs.mkdirSync(path.join(tmp, "assets"), { recursive: true });
+  fs.writeFileSync(
+    path.join(tmp, "assets/github-social.png"),
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00]),
+  );
+  const errors = validateRepo(tmp);
+  fs.rmSync(tmp, { recursive: true, force: true });
+  assert.equal(
+    errors.filter((e) => e.includes("binary file not allowed")).length,
+    0,
+  );
+});
+
 test("wrong MCP host fails", () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ctxcloud-plugin-"));
   copyLiveRepo(root, tmp);

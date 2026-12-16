@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" width="72" height="72" alt="CtxCloud logo">
+</p>
+
 # CtxCloud for Claude Code
 
 Connects Claude Code to [CtxCloud](https://ctxcloud.ai) over remote MCP at `https://ctxcloud.ai/mcp`.

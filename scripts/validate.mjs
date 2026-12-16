@@ -32,6 +32,9 @@ const FORBIDDEN_NAMES = new Set([
   "package-lock.json",
 ]);
 
+/** Brand rasters only. Product binaries and other opaque files stay forbidden. */
+const ALLOWED_IMAGE_SUFFIXES = new Set([".png", ".jpg", ".jpeg", ".webp", ".ico"]);
+
 export function repoRootFrom(here) {
   return path.resolve(here, "..");
 }
@@ -203,7 +206,7 @@ export function validateRepo(root) {
         throw new Error(`forbidden product/binary file: ${rel}`);
       }
       const buf = fs.readFileSync(file);
-      if (buf.includes(0) && !rel.endsWith(".ico")) {
+      if (buf.includes(0) && !ALLOWED_IMAGE_SUFFIXES.has(ext)) {
         throw new Error(`binary file not allowed: ${rel}`);
       }
     }

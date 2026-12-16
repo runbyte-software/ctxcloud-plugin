@@ -1,8 +1,27 @@
+<p align="center">
+  <img src="assets/ctxcloud-logo.png" width="96" height="96" alt="CtxCloud logo">
+</p>
+<p align="center">
+  <img src="assets/ctxcloud-wordmark.png" height="24" alt="CtxCloud">
+</p>
+<p align="center">
+  <img src="assets/ctxcloud-headline.png" width="401" alt="One context. Every agent.">
+</p>
+<p align="center">
+  <a href="https://ctxcloud.ai">ctxcloud.ai</a>
+  &nbsp;·&nbsp;
+  <a href="https://cursor.com/marketplace/ctxcloud">Cursor Marketplace</a>
+</p>
+
 # CtxCloud plugins
 
 CtxCloud (ctxcloud.ai) is the accepted book of context your MCP-connected AI agents share. Agents propose changes; a person accepts.
 
 This repository is the thin host plugins that connect Cursor and Claude Code to the hosted product at [https://ctxcloud.ai](https://ctxcloud.ai). It is not a deployable copy of CtxCloud.
+
+<p align="center">
+  <img src="assets/github-social.png" alt="CtxCloud — Give your AI agents context you control.">
+</p>
 
 ## Install
 
@@ -10,7 +29,7 @@ You need a CtxCloud book. Sign up at [https://ctxcloud.ai/signup](https://ctxclo
 
 ### Cursor
 
-Install **CtxCloud** from the Cursor Marketplace (Customize), then complete the browser sign-in and pick the space this connection should see.
+Install **CtxCloud** from the [Cursor Marketplace](https://cursor.com/marketplace/ctxcloud) (Customize), then complete the browser sign-in and pick the space this connection should see.
 
 Or load the plugin from a clone of this repository:
 
@@ -60,10 +79,14 @@ Cursor desktop may show **Add Another Account** under the same CtxCloud plugin. 
 .
   README.md
   LICENSE
-  assets/logo.svg
-  .cursor-plugin/marketplace.json   # Cursor Marketplace: plugins[].source -> cursor/
-  cursor/                           # Cursor plugin
-  claude/                           # Claude Code plugin
+  assets/logo.svg                 # plugin / Marketplace mark
+  assets/ctxcloud-logo.png        # README lockup
+  assets/ctxcloud-wordmark.png
+  assets/ctxcloud-headline.png
+  assets/github-social.png        # GitHub social preview (upload in repo settings)
+  .cursor-plugin/marketplace.json # Cursor Marketplace: plugins[].source -> cursor/
+  cursor/                         # Cursor plugin
+  claude/                         # Claude Code plugin
 ```
 
 ## Privacy and terms
