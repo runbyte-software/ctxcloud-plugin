@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" width="72" height="72" alt="CtxCloud logo">
+  <img src="assets/logo.svg" width="32" height="32" alt="CtxCloud logo">
 </p>
 
 # CtxCloud for Cursor

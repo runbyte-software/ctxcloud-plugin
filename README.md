@@ -1,8 +1,5 @@
 <p align="center">
-  <img src="assets/ctxcloud-logo.png" width="96" height="96" alt="CtxCloud logo">
-</p>
-<p align="center">
-  <img src="assets/ctxcloud-wordmark.png" height="24" alt="CtxCloud">
+  <img src="assets/ctxcloud-lockup.png" width="128" height="32" alt="CtxCloud">
 </p>
 <p align="center">
   <img src="assets/ctxcloud-headline.png" width="401" alt="One context. Every agent.">
@@ -80,8 +77,7 @@ Cursor desktop may show **Add Another Account** under the same CtxCloud plugin. 
   README.md
   LICENSE
   assets/logo.svg                 # plugin / Marketplace mark
-  assets/ctxcloud-logo.png        # README lockup
-  assets/ctxcloud-wordmark.png
+  assets/ctxcloud-lockup.png      # README: logo + wordmark, same as the site header
   assets/ctxcloud-headline.png
   assets/github-social.png        # GitHub social preview (upload in repo settings)
   .cursor-plugin/marketplace.json # Cursor Marketplace: plugins[].source -> cursor/
