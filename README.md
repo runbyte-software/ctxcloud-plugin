@@ -14,7 +14,7 @@
 
 CtxCloud (ctxcloud.ai) is the accepted book of context your MCP-connected AI agents share. Agents propose changes; a person accepts.
 
-This repository is the thin host plugins that connect Cursor and Claude Code to the hosted product at [https://ctxcloud.ai](https://ctxcloud.ai). It is not a deployable copy of CtxCloud.
+This repository is the thin host plugins that connect Cursor and Claude Code to the hosted product at [https://ctxcloud.ai](https://ctxcloud.ai).
 
 <p align="center">
   <img src="assets/github-social.png" alt="CtxCloud — Give your AI agents context you control.">
