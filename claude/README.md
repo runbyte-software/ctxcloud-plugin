@@ -32,15 +32,15 @@ Run `/mcp`, pick the CtxCloud server, complete the browser sign-in, and choose t
 
 You can also add a named MCP connector with URL `https://ctxcloud.ai/mcp` without installing the plugin bundle.
 
-## Set up first
+## After you connect
 
-Before you give Claude its first task on this machine, say "Set up CtxCloud" (or "on this computer", "on Claude", "for me"). That adds one file, `~/.claude/rules/ctxcloud-first.md`, so later chats load the book on this machine before they start work. You can decline.
+Sign-in is enough to use CtxCloud in this chat.
 
-Without it, Claude can start a task before it has read your rules.
+If you want later Claude Code chats on this computer to load the book before they start work, say "set up CtxCloud" (or "on this computer", "on Claude", "for me"). That is optional. You can decline, paste the local agent rule from Connect on [ctxcloud.ai](https://ctxcloud.ai) yourself, or skip it.
 
 ## Examples
 
-Once set up, talk the way you already talk in chat. You do not type MCP tool names.
+Once connected, talk the way you already talk in chat. You do not type MCP tool names.
 
 - "The deploy failed, can you look?" Claude loads what's current (Agent guide, project status, the rules that apply) and then does the work.
 - "What did we decide about the GitHub repo?" Named lookup: search, then read that decision. It does not start with a full recall.
@@ -54,9 +54,9 @@ Once set up, talk the way you already talk in chat. You do not type MCP tool nam
 
 - **Runs:** nothing on your machine. There are no hooks, scripts, or local servers, only the remote MCP server at `https://ctxcloud.ai/mcp`.
 - **Sends:** what Claude passes to a CtxCloud tool, such as search phrases and proposed text. If you ask to import an Obsidian vault, Claude can also upload a zip of that vault to CtxCloud. You confirm the import in Settings on ctxcloud.ai.
-- **Fetches:** records from the one space you chose at sign-in.
+- **Fetches:** records from the one space you chose at sign-in, plus CtxCloud's guidance on using them. A new book starts with one Agent guide, which tells Claude how to use the book and which you can edit. It has no other rules. If you add your own, Claude follows them while it works.
 - **Changes in your book:** Claude can propose records and edits, and withdraw its own pending proposals. Decision and rule always wait for a person. On a Personal book, organization, project, person, event, and knowledge accept immediately; there is no way to require approval for those types. On Team or Business they wait unless the owner sets an accept policy for that type.
-- **Changes on this machine:** on first use, CtxCloud's setup guidance may have Claude add one file, `~/.claude/rules/ctxcloud-first.md`, that tells new chats to load your book. It does not edit your `CLAUDE.md`. You can decline, or delete the file later to undo it.
+- **Changes on this machine:** none unless you ask to set up CtxCloud. Then Claude may add `~/.claude/rules/ctxcloud-first.md` so later chats load the book. It does not edit your `CLAUDE.md`. You can decline, or delete the file later to undo it.
 
 Sign-in is OAuth in your browser. The plugin contains no credentials.
 
