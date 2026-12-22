@@ -96,6 +96,9 @@ function mcpUrlFrom(config, file) {
   if (server.url !== MCP_URL) {
     throw new Error(`${file}: MCP url must be ${MCP_URL}`);
   }
+  if (server.type !== "http") {
+    throw new Error(`${file}: MCP server must set type "http"`);
+  }
   if (server.command || server.args) {
     throw new Error(`${file}: stdio / local command MCP is not allowed`);
   }
@@ -174,11 +177,21 @@ export function validateRepo(root) {
   });
 
   push(() => {
-    const mcp = readJson(path.join(root, "cursor/mcp.json"));
-    const name = mcpUrlFrom(mcp, "cursor/mcp.json");
-    if (mcp.mcpServers[name].type !== "http") {
-      throw new Error('cursor/mcp.json must set type "http"');
+    mcpUrlFrom(readJson(path.join(root, "cursor/mcp.json")), "cursor/mcp.json");
+  });
+
+  push(() => {
+    const market = readJson(path.join(root, ".claude-plugin/marketplace.json"));
+    requireString(market, "name", "claude marketplace.json");
+    const plugins = market.plugins;
+    if (!Array.isArray(plugins) || plugins.length !== 1) {
+      throw new Error("claude marketplace.json must list exactly one plugin");
     }
+    const entry = plugins[0];
+    if (entry.source !== "./claude" && entry.source !== "claude") {
+      throw new Error('claude marketplace.json plugins[0].source must be "./claude"');
+    }
+    assertNoParentPath(entry.source, "claude marketplace.json", "source");
   });
 
   push(() => {
@@ -191,6 +204,10 @@ export function validateRepo(root) {
       throw new Error("claude plugin.json license must be MIT");
     }
     assertNoParentPath(plugin.icon, "claude/plugin.json", "icon");
+    const license = fs.readFileSync(path.join(root, "claude/LICENSE"), "utf8");
+    if (!license.includes("MIT License") || !license.includes("RunByte LLC")) {
+      throw new Error("claude/LICENSE must be MIT for RunByte LLC");
+    }
   });
 
   push(() => {

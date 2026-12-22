@@ -1,6 +1,7 @@
 {
   "mcpServers": {
     "CtxCloud": {
+      "type": "http",
       "url": "https://ctxcloud.ai/mcp"
     }
   }

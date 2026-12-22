@@ -37,10 +37,16 @@ Or load the plugin from a clone of this repository:
 
 ### Claude Code
 
-From this repository:
+From Claude Code 2.1.275 or later:
 
 ```bash
-claude plugin install ./claude
+claude plugin install ctxcloud --marketplace runbyte-software/ctxcloud-plugin
+```
+
+Or, for one session, from a clone of this repository:
+
+```bash
+claude --plugin-dir ./claude
 ```
 
 Or add a remote MCP connector with URL `https://ctxcloud.ai/mcp` and complete browser sign-in.
@@ -81,6 +87,7 @@ Cursor desktop may show **Add Another Account** under the same CtxCloud plugin. 
   assets/ctxcloud-headline.png
   assets/github-social.png        # GitHub social preview (upload in repo settings)
   .cursor-plugin/marketplace.json # Cursor Marketplace: plugins[].source -> cursor/
+  .claude-plugin/marketplace.json # Claude Code: plugins[].source -> claude/
   cursor/                         # Cursor plugin
   claude/                         # Claude Code plugin
 ```

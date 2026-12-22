@@ -1,0 +1,27 @@
+{
+  "name": "ctxcloud",
+  "owner": {
+    "name": "CtxCloud",
+    "email": "support@ctxcloud.ai",
+    "url": "https://ctxcloud.ai"
+  },
+  "description": "CtxCloud host plugins for Claude Code.",
+  "version": "1.0.1",
+  "plugins": [
+    {
+      "name": "ctxcloud",
+      "source": "./claude",
+      "description": "Connect Claude to CtxCloud (ctxcloud.ai). CtxCloud is the accepted book of context your MCP-connected AI agents share. Agents propose changes; a person accepts.",
+      "version": "1.0.1",
+      "author": {
+        "name": "CtxCloud",
+        "email": "support@ctxcloud.ai",
+        "url": "https://ctxcloud.ai"
+      },
+      "homepage": "https://ctxcloud.ai",
+      "repository": "https://github.com/runbyte-software/ctxcloud-plugin",
+      "license": "MIT",
+      "keywords": ["mcp", "context", "agents", "memory"]
+    }
+  ]
+}
