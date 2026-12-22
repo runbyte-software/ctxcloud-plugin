@@ -32,9 +32,15 @@ Run `/mcp`, pick the CtxCloud server, complete the browser sign-in, and choose t
 
 You can also add a named MCP connector with URL `https://ctxcloud.ai/mcp` without installing the plugin bundle.
 
+## Set up first
+
+Before you give Claude its first task on this machine, say "Set up CtxCloud" (or "on this computer", "on Claude", "for me"). That writes `~/.claude/CLAUDE.md` so later chats load the book on this machine before they start work. You can decline.
+
+Without it, Claude can start a task before it has read your rules.
+
 ## Examples
 
-Once connected, talk the way you already talk in chat. You do not type MCP tool names.
+Once set up, talk the way you already talk in chat. You do not type MCP tool names.
 
 - "The deploy failed, can you look?" Claude loads what's current (Agent guide, project status, the rules that apply) and then does the work.
 - "What did we decide about the GitHub repo?" Named lookup: search, then read that decision. It does not start with a full recall.
@@ -42,8 +48,7 @@ Once connected, talk the way you already talk in chat. You do not type MCP tool 
 - "Keep the product repo private. Don't ask me to open it." That's a standing decision. Claude proposes it. Decision and rule stay in Review on [ctxcloud.ai](https://ctxcloud.ai) until a person accepts. Agents cannot accept.
 - "Anything in Review?" Pending cards plus recent events and decisions.
 - "Who's the client contact?" Search and read the person record.
-
-First time on this machine: "Set up CtxCloud" (or "on this computer", "on Claude", "for me"). That writes `~/.claude/CLAUDE.md` so later chats load the book on this machine. You can decline.
+- "Commit this and open a PR." If your book has rules such as "run the tests before every commit" or "never push straight to main", Claude reads them before it starts, so you do not repeat them in every chat.
 
 ## What it runs, sends, and changes
 
