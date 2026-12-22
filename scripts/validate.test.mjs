@@ -26,7 +26,7 @@ test("stdio MCP and product source fail", () => {
     path.join(tmp, "cursor/mcp.json"),
     JSON.stringify({
       mcpServers: {
-        CtxCloud: { command: "node", args: ["server.js"], url: MCP_URL },
+        CtxCloud: { type: "http", command: "node", args: ["server.js"], url: MCP_URL },
       },
     }),
   );
@@ -74,7 +74,7 @@ test("wrong MCP host fails", () => {
   fs.writeFileSync(
     path.join(tmp, "claude/.mcp.json"),
     JSON.stringify({
-      mcpServers: { CtxCloud: { url: "https://example.com/mcp" } },
+      mcpServers: { CtxCloud: { type: "http", url: "https://example.com/mcp" } },
     }),
   );
   const errors = validateRepo(tmp);
@@ -82,16 +82,32 @@ test("wrong MCP host fails", () => {
   assert.ok(errors.some((e) => e.includes(MCP_URL)));
 });
 
+test("claude MCP without type http fails", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ctxcloud-plugin-"));
+  copyLiveRepo(root, tmp);
+  fs.writeFileSync(
+    path.join(tmp, "claude/.mcp.json"),
+    JSON.stringify({
+      mcpServers: { CtxCloud: { url: MCP_URL } },
+    }),
+  );
+  const errors = validateRepo(tmp);
+  fs.rmSync(tmp, { recursive: true, force: true });
+  assert.ok(errors.some((e) => e.includes('type "http"')));
+});
+
 function copyLiveRepo(from, to) {
   for (const rel of [
     "LICENSE",
     "README.md",
     ".cursor-plugin/marketplace.json",
+    ".claude-plugin/marketplace.json",
     "cursor/.cursor-plugin/plugin.json",
     "cursor/mcp.json",
     "cursor/assets/logo.svg",
     "claude/.claude-plugin/plugin.json",
     "claude/.mcp.json",
+    "claude/LICENSE",
     "claude/assets/logo.svg",
     "assets/logo.svg",
   ]) {
