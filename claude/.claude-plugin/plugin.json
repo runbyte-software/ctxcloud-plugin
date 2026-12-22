@@ -1,7 +1,7 @@
 {
   "name": "ctxcloud",
   "displayName": "CtxCloud",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Connect Claude to CtxCloud (ctxcloud.ai). CtxCloud is the accepted book of context your MCP-connected AI agents share. Agents propose changes; a person accepts.",
   "author": {
     "name": "CtxCloud",
