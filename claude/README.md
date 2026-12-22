@@ -43,7 +43,7 @@ Once connected, talk the way you already talk in chat. You do not type MCP tool 
 - "Anything in Review?" Pending cards plus recent events and decisions.
 - "Who's the client contact?" Search and read the person record.
 
-First time on this machine: "Set up CtxCloud" (or "on this computer", "on Claude", "for me"). That writes `CLAUDE.md` in this project so later chats load the book. You can decline.
+First time on this machine: "Set up CtxCloud" (or "on this computer", "on Claude", "for me"). That writes `~/.claude/CLAUDE.md` so later chats load the book on this machine. You can decline.
 
 ## What it runs, sends, and changes
 
@@ -51,7 +51,7 @@ First time on this machine: "Set up CtxCloud" (or "on this computer", "on Claude
 - **Sends:** what Claude passes to a CtxCloud tool, such as search phrases and proposed text. If you ask to import an Obsidian vault, Claude can also upload a zip of that vault to CtxCloud. You confirm the import in Settings on ctxcloud.ai.
 - **Fetches:** records from the one space you chose at sign-in.
 - **Changes in your book:** Claude can propose records and edits, and withdraw its own pending proposals. Decision and rule always wait for a person. On a Personal book, organization, project, person, event, and knowledge accept immediately; there is no way to require approval for those types. On Team or Business they wait unless the owner sets an accept policy for that type.
-- **Changes in your project:** on first use, CtxCloud's setup guidance may have Claude add a short CtxCloud pointer to the project's `CLAUDE.md`. You can decline.
+- **Changes on this machine:** on first use, CtxCloud's setup guidance may have Claude add a short CtxCloud pointer to `~/.claude/CLAUDE.md`. You can decline. A project `CLAUDE.md` only covers that repo.
 
 Sign-in is OAuth in your browser. The plugin contains no credentials.
 
